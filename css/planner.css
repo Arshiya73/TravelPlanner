@@ -1,0 +1,39 @@
+/* planner.css — Trip Planner page specifics */
+
+.type-chip-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.type-chip {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--bg-elevated);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: var(--transition);
+}
+.type-chip.is-selected {
+  background: var(--coral);
+  border-color: var(--coral);
+  color: #fff;
+}
+
+.trips-grid {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(2, 1fr);
+  margin-top: 10px;
+}
+@media (max-width: 760px) {
+  .trips-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.pass__type-icon {
+  font-size: 1.3rem;
+}

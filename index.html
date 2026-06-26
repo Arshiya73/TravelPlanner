@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+<title>Wayfarer — Plan trips like a boarding pass for your imagination</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div class="page-loader"><div class="page-loader__plane">✈️</div></div>
+
+<!-- ============================ NAVBAR ============================ -->
+<header class="navbar">
+  <div class="navbar__inner">
+    <a href="index.html" class="brand"><span class="brand__mark">✈</span> Wayfarer</a>
+    <nav class="nav-links">
+      <a href="index.html" data-nav-link class="is-active">Home</a>
+      <a href="planner.html" data-nav-link>Planner</a>
+      <a href="itinerary.html" data-nav-link>Itinerary</a>
+      <a href="budget.html" data-nav-link>Budget</a>
+      <a href="packing.html" data-nav-link>Packing</a>
+      <a href="profile.html" data-nav-link>Profile</a>
+      <a href="about.html" data-nav-link>About</a>
+    </nav>
+    <div class="nav-actions">
+      <a href="planner.html" class="btn btn--primary btn--sm">Plan a trip</a>
+      <button class="nav-toggle" aria-label="Toggle navigation">☰</button>
+    </div>
+  </div>
+</header>
+
+<!-- ============================ HERO ============================ -->
+<section class="section" style="padding-top:64px;padding-bottom:60px;background:linear-gradient(160deg, var(--ink) 0%, #0c2d2e 55%, #133f3e 100%);position:relative;overflow:hidden;">
+  <div style="position:absolute;top:-80px;right:-80px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle, rgba(255,107,92,0.35), transparent 70%);"></div>
+  <div class="container" style="display:grid;grid-template-columns:1.1fr 0.9fr;gap:50px;align-items:center;position:relative;z-index:2;">
+    <div>
+      <span class="eyebrow" style="color:var(--gold)">Trip planning, organized like a boarding pass</span>
+      <h1 style="color:#fff;font-size:3rem;margin-top:14px;max-width:540px;" class="slide-up">Every great trip starts on one clean page.</h1>
+      <p style="color:#cfe6e1;font-size:1.05rem;max-width:480px;" class="slide-up">Plan destinations, build day-by-day itineraries, track every rupee or dollar spent, and never forget a passport again — all stored right on your device.</p>
+      <div style="display:flex;gap:14px;margin-top:26px;flex-wrap:wrap;" class="slide-up">
+        <a href="planner.html" class="btn btn--primary">Start planning</a>
+        <a href="about.html" class="btn btn--ghost" style="color:#fff;border-color:rgba(255,255,255,0.3)">How it works</a>
+      </div>
+    </div>
+    <div style="position:relative;">
+      <div class="pass float" style="background:rgba(255,255,255,0.97);max-width:380px;margin-left:auto;">
+        <div class="pass__main">
+          <div class="eyebrow">Boarding pass · Trip #014</div>
+          <div class="pass__route" style="margin-top:8px">KNU <span class="plane">✈</span> LIS</div>
+          <div class="pass__meta">
+            <div>Departs<strong>Oct 04</strong></div>
+            <div>Travelers<strong>2</strong></div>
+            <div>Budget<strong>$2,400</strong></div>
+          </div>
+        </div>
+        <div class="pass__stub"><span class="tag">Wayfarer</span>🧳</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ DASHBOARD ============================ -->
+<section class="section" style="padding-top:60px">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Your dashboard</span>
+      <h2>Wherever you've planned, it's all right here.</h2>
+    </div>
+    <div data-dashboard></div>
+    <div class="card glass reveal" style="margin-top:20px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
+      <p style="margin:0;font-style:italic;color:var(--ink);font-family:var(--font-display);font-size:1.1rem" data-travel-quote></p>
+      <button class="btn btn--ghost btn--sm" data-quote-refresh>New quote ↻</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ FEATURED DESTINATIONS ============================ -->
+<section class="section" style="background:var(--sand-dim)">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Inspiration</span>
+      <h2>Featured destinations travelers are loving right now.</h2>
+    </div>
+    <div class="grid grid--3">
+      <div class="card card--hover reveal">
+        <div style="font-size:2.2rem">🏛️</div>
+        <h3>Lisbon, Portugal</h3>
+        <p>Pastel tiles, custard tarts, and tram rides up impossible hills.</p>
+        <span class="badge-pill badge-pill--sage">Budget friendly</span>
+      </div>
+      <div class="card card--hover reveal">
+        <div style="font-size:2.2rem">🗻</div>
+        <h3>Hakone, Japan</h3>
+        <p>Hot springs with a Mount Fuji view and bullet trains that actually arrive on time.</p>
+        <span class="badge-pill badge-pill--gold">Bucket list</span>
+      </div>
+      <div class="card card--hover reveal">
+        <div style="font-size:2.2rem">🏖️</div>
+        <h3>Goa, India</h3>
+        <p>Beach shacks, spice markets, and sunsets that slow down the whole day.</p>
+        <span class="badge-pill badge-pill--coral">Trending</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ STATS ============================ -->
+<section class="section">
+  <div class="container">
+    <div class="grid grid--4" style="text-align:center">
+      <div class="reveal"><h2 style="font-size:2.6rem"><span data-counter="42000">0</span>+</h2><p>Trips planned</p></div>
+      <div class="reveal"><h2 style="font-size:2.6rem"><span data-counter="186">0</span></h2><p>Countries covered</p></div>
+      <div class="reveal"><h2 style="font-size:2.6rem"><span data-counter="98">0</span>%</h2><p>Said planning felt easier</p></div>
+      <div class="reveal"><h2 style="font-size:2.6rem"><span data-counter="4">0</span>.9★</h2><p>Average rating</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ POPULAR TRIPS / CTA ============================ -->
+<section class="section" style="background:linear-gradient(135deg, var(--ink), #0c2a29)">
+  <div class="container" style="text-align:center;color:#fff">
+    <h2 style="color:#fff" class="reveal">Your next boarding pass is one click away.</h2>
+    <p style="color:#cfe6e1;max-width:520px;margin:0 auto 24px" class="reveal">No sign-up walls, no syncing accounts — just open the planner and start building your itinerary.</p>
+    <a href="planner.html" class="btn btn--primary reveal">Create your first trip</a>
+  </div>
+</section>
+
+<!-- ============================ TESTIMONIALS ============================ -->
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">From other wanderers</span>
+      <h2>People plan their whole year here.</h2>
+    </div>
+    <div style="overflow:hidden;border-radius:var(--radius-l)" class="reveal">
+      <div data-testimonial-track style="display:flex;transition:transform 600ms ease">
+        <div style="min-width:100%;padding:40px" class="card">
+          <p style="font-size:1.15rem;font-family:var(--font-display);color:var(--ink)">"I used to lose itineraries in five different notes apps. Now the whole trip — flights, budget, packing — lives in one tab."</p>
+          <strong>— Riya M., solo traveler</strong>
+        </div>
+        <div style="min-width:100%;padding:40px" class="card">
+          <p style="font-size:1.15rem;font-family:var(--font-display);color:var(--ink)">"The budget pie chart alone saved our honeymoon. We knew exactly when we were close to overspending."</p>
+          <strong>— Daniel & Priya, newlyweds</strong>
+        </div>
+        <div style="min-width:100%;padding:40px" class="card">
+          <p style="font-size:1.15rem;font-family:var(--font-display);color:var(--ink)">"Packing checklist with categories is such a small thing but I haven't forgotten a charger since."</p>
+          <strong>— Tomasz K., business traveler</strong>
+        </div>
+      </div>
+    </div>
+    <div data-testimonial-dots style="display:flex;gap:8px;justify-content:center;margin-top:18px"></div>
+  </div>
+</section>
+
+<!-- ============================ FOOTER ============================ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <div class="brand" style="color:#fff;margin-bottom:10px"><span class="brand__mark">✈</span> Wayfarer</div>
+        <p style="color:#9fc4bd">A calm, premium space to plan every part of a trip — stored entirely on your device.</p>
+      </div>
+      <div>
+        <h4>Plan</h4>
+        <a href="planner.html">Trips</a>
+        <a href="itinerary.html">Itinerary</a>
+        <a href="budget.html">Budget</a>
+      </div>
+      <div>
+        <h4>Pack & Profile</h4>
+        <a href="packing.html">Packing list</a>
+        <a href="profile.html">Profile</a>
+      </div>
+      <div>
+        <h4>Project</h4>
+        <a href="about.html">About</a>
+        <a href="about.html#faq">FAQ</a>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2026 Wayfarer Travel Planner. Built with HTML, CSS & vanilla JS.</span>
+      <span>Made for the curious and the chronically under-packed.</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+.carousel-dot { width: 9px; height: 9px; border-radius: 50%; border: none; background: var(--line); cursor: pointer; }
+.carousel-dot.is-active { background: var(--coral); width: 22px; border-radius: 99px; }
+</style>
+
+<script src="js/storage.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

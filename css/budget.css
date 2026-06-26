@@ -1,0 +1,15 @@
+/* budget.css — Budget Planner page specifics */
+
+.budget-summary { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 18px; margin-bottom: 24px; }
+@media (max-width: 760px) { .budget-summary { grid-template-columns: 1fr; } }
+
+.chart-wrap { display: flex; gap: 28px; align-items: center; flex-wrap: wrap; }
+.chart-legend { display: flex; flex-direction: column; gap: 10px; flex: 1; min-width: 220px; }
+.chart-legend__item { display: flex; align-items: center; gap: 10px; font-size: 0.86rem; }
+.chart-legend__swatch { width: 12px; height: 12px; border-radius: 3px; flex-shrink: 0; }
+.chart-legend__amount { margin-left: auto; font-family: var(--font-mono); color: var(--text-muted); }
+
+.category-row { display: grid; grid-template-columns: 140px 1fr 90px; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.category-row:last-child { border-bottom: none; }
+.expense-row { display: grid; grid-template-columns: 90px 1fr 100px 90px 36px; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 0.86rem; }
+.expense-row:last-child { border-bottom: none; }

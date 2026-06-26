@@ -1,0 +1,14 @@
+/* packing.css — Packing Checklist page specifics */
+
+.packing-category { margin-bottom: 22px; }
+.packing-category__head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.packing-category__head h3 { margin: 0; font-size: 1rem; }
+.packing-item {
+  display: flex; align-items: center; gap: 12px; padding: 10px 4px;
+  border-bottom: 1px solid var(--line);
+}
+.packing-item:last-child { border-bottom: none; }
+.packing-item input[type="checkbox"] { width: 19px; height: 19px; accent-color: var(--coral); cursor: pointer; }
+.packing-item span.item-name { flex: 1; transition: var(--transition); }
+.packing-item.is-packed span.item-name { text-decoration: line-through; color: var(--text-muted); }
+.packing-add-row { display: flex; gap: 8px; margin-top: 8px; }

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+<title>Budget Planner — Wayfarer</title>
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/budget.css" />
+</head>
+<body>
+
+<div class="mobile-topbar">
+  <button data-sidebar-open aria-label="Open menu">☰</button>
+  <span class="brand" style="color:#fff"><span class="brand__mark">✈</span> Wayfarer</span>
+  <span></span>
+</div>
+<div class="sidebar-scrim"></div>
+
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="sidebar__brand"><span class="brand__mark">✈</span> Wayfarer</div>
+    <nav class="sidebar__nav">
+      <a href="index.html"><span class="ic">🏠</span> Home</a>
+      <a href="planner.html"><span class="ic">🗺️</span> Trip Planner</a>
+      <a href="itinerary.html"><span class="ic">📅</span> Itinerary</a>
+      <a href="budget.html" class="is-active"><span class="ic">💰</span> Budget</a>
+      <a href="packing.html"><span class="ic">🧳</span> Packing</a>
+      <a href="profile.html"><span class="ic">👤</span> Profile</a>
+      <a href="about.html"><span class="ic">ℹ️</span> About</a>
+    </nav>
+    <div class="sidebar__foot">Stored locally on this device.</div>
+  </aside>
+
+  <main class="app-main">
+    <div class="app-topbar">
+      <div>
+        <h1>Budget Planner</h1>
+        <p style="margin:4px 0 0">Track spending by category and watch the remaining budget in real time.</p>
+      </div>
+      <div style="display:flex;gap:10px">
+        <select data-trip-select style="width:auto;min-width:200px"></select>
+        <select data-currency-select style="width:auto"></select>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:24px">
+      <h3>Log an expense</h3>
+      <form data-expense-form class="form-grid" style="margin-top:14px">
+        <div class="form-row"><label for="category">Category</label><select id="category" name="category"></select></div>
+        <div class="form-row"><label for="amount">Amount</label><input id="amount" name="amount" type="number" min="0" step="0.01" required placeholder="0.00" /></div>
+        <div class="form-row"><label for="date">Date</label><input id="date" name="date" type="date" /></div>
+        <div class="form-row full"><label for="note">Note</label><input id="note" name="note" placeholder="e.g. Hotel deposit" /></div>
+        <button type="submit" class="btn btn--primary full" style="grid-column:1/-1">Add expense</button>
+      </form>
+    </div>
+
+    <div data-budget-root></div>
+  </main>
+</div>
+
+<script src="js/storage.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/budget.js"></script>
+</body>
+</html>

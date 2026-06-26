@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+<title>Itinerary — Wayfarer</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div class="mobile-topbar">
+  <button data-sidebar-open aria-label="Open menu">☰</button>
+  <span class="brand" style="color:#fff"><span class="brand__mark">✈</span> Wayfarer</span>
+  <span></span>
+</div>
+<div class="sidebar-scrim"></div>
+
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="sidebar__brand"><span class="brand__mark">✈</span> Wayfarer</div>
+    <nav class="sidebar__nav">
+      <a href="index.html"><span class="ic">🏠</span> Home</a>
+      <a href="planner.html"><span class="ic">🗺️</span> Trip Planner</a>
+      <a href="itinerary.html" class="is-active"><span class="ic">📅</span> Itinerary</a>
+      <a href="budget.html"><span class="ic">💰</span> Budget</a>
+      <a href="packing.html"><span class="ic">🧳</span> Packing</a>
+      <a href="profile.html"><span class="ic">👤</span> Profile</a>
+      <a href="about.html"><span class="ic">ℹ️</span> About</a>
+    </nav>
+    <div class="sidebar__foot">Stored locally on this device.</div>
+  </aside>
+
+  <main class="app-main">
+    <div class="app-topbar">
+      <div>
+        <h1>Itinerary</h1>
+        <p style="margin:4px 0 0">Build a day-by-day timeline. Drag activities between time slots.</p>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center">
+        <select data-trip-select style="width:auto;min-width:220px"></select>
+        <button class="btn btn--primary" data-add-day>+ Add day</button>
+      </div>
+    </div>
+
+    <div data-itinerary-root></div>
+  </main>
+</div>
+
+<!-- ============================ ACTIVITY MODAL ============================ -->
+<div class="modal-overlay" data-activity-modal>
+  <div class="modal">
+    <div class="modal__head">
+      <h3 data-activity-modal-title style="margin:0">Add activity</h3>
+      <button class="modal__close" data-activity-modal-close>✕</button>
+    </div>
+    <form data-activity-form>
+      <div class="form-row">
+        <label for="title">Activity</label>
+        <input id="title" name="title" required placeholder="e.g. Visit Belém Tower" />
+      </div>
+      <div class="form-grid">
+        <div class="form-row">
+          <label for="time">Time</label>
+          <input id="time" name="time" type="time" />
+        </div>
+        <div class="form-row">
+          <label for="label">Color label</label>
+          <select id="label" name="label">
+            <option value="sightseeing">🟢 Sightseeing</option>
+            <option value="food">🟡 Food</option>
+            <option value="transport">🔵 Transport</option>
+            <option value="relax">🟣 Relax</option>
+            <option value="adventure">🔴 Adventure</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <label for="notes">Notes</label>
+        <textarea id="notes" name="notes" rows="2" placeholder="Optional details…"></textarea>
+      </div>
+      <button type="submit" class="btn btn--primary btn--full">Save activity</button>
+    </form>
+  </div>
+</div>
+
+<script src="js/storage.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/itinerary.js"></script>
+</body>
+</html>

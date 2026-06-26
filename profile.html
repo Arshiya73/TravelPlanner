@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+<title>Profile — Wayfarer</title>
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/profile.css" />
+</head>
+<body>
+
+<div class="mobile-topbar">
+  <button data-sidebar-open aria-label="Open menu">☰</button>
+  <span class="brand" style="color:#fff"><span class="brand__mark">✈</span> Wayfarer</span>
+  <span></span>
+</div>
+<div class="sidebar-scrim"></div>
+
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="sidebar__brand"><span class="brand__mark">✈</span> Wayfarer</div>
+    <nav class="sidebar__nav">
+      <a href="index.html"><span class="ic">🏠</span> Home</a>
+      <a href="planner.html"><span class="ic">🗺️</span> Trip Planner</a>
+      <a href="itinerary.html"><span class="ic">📅</span> Itinerary</a>
+      <a href="budget.html"><span class="ic">💰</span> Budget</a>
+      <a href="packing.html"><span class="ic">🧳</span> Packing</a>
+      <a href="profile.html" class="is-active"><span class="ic">👤</span> Profile</a>
+      <a href="about.html"><span class="ic">ℹ️</span> About</a>
+    </nav>
+    <div class="sidebar__foot">Stored locally on this device.</div>
+  </aside>
+
+  <main class="app-main">
+    <div class="app-topbar">
+      <h1>Profile</h1>
+      <button class="theme-switch" data-theme-toggle>🌙 Dark mode</button>
+    </div>
+
+    <div class="card profile-hero" style="margin-bottom:24px">
+      <div class="avatar-circle" data-profile-avatar>🧭</div>
+      <div style="flex:1">
+        <h2 data-profile-name style="margin-bottom:4px">Traveler</h2>
+        <p data-profile-bio style="margin-bottom:8px">—</p>
+        <span class="badge-pill badge-pill--gold" data-profile-level>Newcomer</span>
+      </div>
+      <button class="btn btn--ghost" data-edit-profile>Edit profile</button>
+    </div>
+
+    <div class="grid grid--4" style="margin-bottom:24px">
+      <div class="card"><div class="eyebrow">Trips planned</div><h3 style="margin-top:8px" data-stat-trips>0</h3></div>
+      <div class="card"><div class="eyebrow">Trips completed</div><h3 style="margin-top:8px" data-stat-completed>0</h3></div>
+      <div class="card"><div class="eyebrow">Countries visited</div><h3 style="margin-top:8px" data-stat-countries>0</h3></div>
+      <div class="card"><div class="eyebrow">Badges earned</div><h3 style="margin-top:8px" data-stat-badges>0/0</h3></div>
+    </div>
+
+    <div class="grid grid--2">
+      <div class="card">
+        <h3>Achievements</h3>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-top:12px" data-achievements></div>
+      </div>
+      <div class="card">
+        <h3>Recent trips</h3>
+        <div style="margin-top:8px" data-recent-trips></div>
+        <p style="margin-top:14px;font-size:0.85rem">Favorite destination: <strong data-profile-fav>—</strong></p>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ============================ EDIT PROFILE MODAL ============================ -->
+<div class="modal-overlay" data-profile-modal>
+  <div class="modal">
+    <div class="modal__head">
+      <h3 style="margin:0">Edit profile</h3>
+      <button class="modal__close" data-profile-modal-close>✕</button>
+    </div>
+    <form data-profile-form>
+      <div class="form-row"><label for="name">Name</label><input id="name" name="name" required /></div>
+      <div class="form-row"><label for="avatar">Avatar (emoji)</label><input id="avatar" name="avatar" maxlength="2" /></div>
+      <div class="form-row"><label for="favoriteDestination">Favorite destination</label><input id="favoriteDestination" name="favoriteDestination" /></div>
+      <div class="form-row"><label for="bio">Bio</label><textarea id="bio" name="bio" rows="2"></textarea></div>
+      <button type="submit" class="btn btn--primary btn--full">Save profile</button>
+    </form>
+  </div>
+</div>
+
+<script src="js/storage.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/profile.js"></script>
+</body>
+</html>

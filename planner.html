@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+<title>Trip Planner — Wayfarer</title>
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/planner.css" />
+</head>
+<body>
+
+<div class="mobile-topbar">
+  <button data-sidebar-open aria-label="Open menu">☰</button>
+  <span class="brand" style="color:#fff"><span class="brand__mark">✈</span> Wayfarer</span>
+  <span></span>
+</div>
+<div class="sidebar-scrim"></div>
+
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="sidebar__brand"><span class="brand__mark">✈</span> Wayfarer</div>
+    <nav class="sidebar__nav">
+      <a href="index.html"><span class="ic">🏠</span> Home</a>
+      <a href="planner.html" class="is-active"><span class="ic">🗺️</span> Trip Planner</a>
+      <a href="itinerary.html"><span class="ic">📅</span> Itinerary</a>
+      <a href="budget.html"><span class="ic">💰</span> Budget</a>
+      <a href="packing.html"><span class="ic">🧳</span> Packing</a>
+      <a href="profile.html"><span class="ic">👤</span> Profile</a>
+      <a href="about.html"><span class="ic">ℹ️</span> About</a>
+    </nav>
+    <div class="sidebar__foot">Stored locally on this device.</div>
+  </aside>
+
+  <main class="app-main">
+    <div class="app-topbar">
+      <div>
+        <h1>Trip Planner</h1>
+        <p style="margin:4px 0 0">Create, edit, and organize every trip on your list.</p>
+      </div>
+      <button class="btn btn--primary" data-new-trip>+ New trip</button>
+    </div>
+
+    <div class="search-bar" style="max-width:420px">
+      <span>🔍</span>
+      <input type="text" placeholder="Search by destination or country…" data-search />
+    </div>
+
+    <div class="filter-row">
+      <select data-filter-type>
+        <option value="">All travel types</option>
+        <option>Business</option><option>Family</option><option>Solo</option>
+        <option>Adventure</option><option>Luxury</option><option>Road Trip</option>
+      </select>
+      <select data-filter-status>
+        <option value="">All statuses</option>
+        <option>Upcoming</option><option>Ongoing</option><option>Completed</option>
+      </select>
+      <select data-sort>
+        <option value="date">Sort by date</option>
+        <option value="budget">Sort by budget</option>
+        <option value="name">Sort by name</option>
+      </select>
+      <span class="badge-pill" data-trip-count style="align-self:center;margin-left:auto"></span>
+    </div>
+
+    <div class="trips-grid" data-trips-grid></div>
+  </main>
+</div>
+
+<!-- ============================ TRIP MODAL ============================ -->
+<div class="modal-overlay" data-trip-modal data-trip-modal-overlay>
+  <div class="modal">
+    <div class="modal__head">
+      <h3 data-modal-title style="margin:0">Create a new trip</h3>
+      <button class="modal__close" data-modal-close>✕</button>
+    </div>
+    <form data-trip-form>
+      <div class="form-grid">
+        <div class="form-row full">
+          <label for="destination">Destination</label>
+          <input id="destination" name="destination" required placeholder="e.g. Lisbon" />
+        </div>
+        <div class="form-row full">
+          <label for="country">Country</label>
+          <input id="country" name="country" required placeholder="e.g. Portugal" />
+        </div>
+        <div class="form-row">
+          <label for="startDate">Start date</label>
+          <input id="startDate" name="startDate" type="date" required />
+        </div>
+        <div class="form-row">
+          <label for="endDate">End date</label>
+          <input id="endDate" name="endDate" type="date" required />
+        </div>
+        <div class="form-row">
+          <label for="travelers">Travelers</label>
+          <input id="travelers" name="travelers" type="number" min="1" value="1" required />
+        </div>
+        <div class="form-row">
+          <label for="budget">Budget (USD)</label>
+          <input id="budget" name="budget" type="number" min="0" step="1" placeholder="0" />
+        </div>
+        <div class="form-row full">
+          <label>Travel type</label>
+          <div class="type-chip-group" data-type-chips></div>
+        </div>
+      </div>
+      <button type="submit" class="btn btn--primary btn--full" style="margin-top:18px">Save trip</button>
+    </form>
+  </div>
+</div>
+
+<script src="js/storage.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/planner.js"></script>
+</body>
+</html>

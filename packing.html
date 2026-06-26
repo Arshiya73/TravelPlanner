@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+<title>Packing Checklist — Wayfarer</title>
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/packing.css" />
+</head>
+<body>
+
+<div class="mobile-topbar">
+  <button data-sidebar-open aria-label="Open menu">☰</button>
+  <span class="brand" style="color:#fff"><span class="brand__mark">✈</span> Wayfarer</span>
+  <span></span>
+</div>
+<div class="sidebar-scrim"></div>
+
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="sidebar__brand"><span class="brand__mark">✈</span> Wayfarer</div>
+    <nav class="sidebar__nav">
+      <a href="index.html"><span class="ic">🏠</span> Home</a>
+      <a href="planner.html"><span class="ic">🗺️</span> Trip Planner</a>
+      <a href="itinerary.html"><span class="ic">📅</span> Itinerary</a>
+      <a href="budget.html"><span class="ic">💰</span> Budget</a>
+      <a href="packing.html" class="is-active"><span class="ic">🧳</span> Packing</a>
+      <a href="profile.html"><span class="ic">👤</span> Profile</a>
+      <a href="about.html"><span class="ic">ℹ️</span> About</a>
+    </nav>
+    <div class="sidebar__foot">Stored locally on this device.</div>
+  </aside>
+
+  <main class="app-main">
+    <div class="app-topbar">
+      <div>
+        <h1>Packing Checklist</h1>
+        <p style="margin:4px 0 0">Pack by category and watch the progress bar fill up.</p>
+      </div>
+      <select data-trip-select style="width:auto;min-width:200px"></select>
+    </div>
+
+    <div class="card glass" style="margin-bottom:22px;display:flex;align-items:center;gap:18px;flex-wrap:wrap">
+      <div style="flex:1;min-width:200px">
+        <div style="display:flex;justify-content:space-between;font-size:0.85rem;margin-bottom:6px">
+          <strong>Packing progress</strong><span data-packing-pct>0%</span>
+        </div>
+        <div class="progress"><div class="progress__bar progress__bar--coral" data-packing-progress style="width:0%"></div></div>
+      </div>
+      <span class="badge-pill" data-packing-count>0 / 0 packed</span>
+    </div>
+
+    <div class="search-bar" style="max-width:340px;margin-bottom:18px">
+      <span>🔍</span>
+      <input type="text" placeholder="Search items…" data-packing-search />
+    </div>
+
+    <div class="grid grid--2" data-packing-root></div>
+  </main>
+</div>
+
+<script src="js/storage.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/packing.js"></script>
+</body>
+</html>

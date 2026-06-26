@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+<title>About — Wayfarer</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<header class="navbar">
+  <div class="navbar__inner">
+    <a href="index.html" class="brand"><span class="brand__mark">✈</span> Wayfarer</a>
+    <nav class="nav-links">
+      <a href="index.html" data-nav-link>Home</a>
+      <a href="planner.html" data-nav-link>Planner</a>
+      <a href="itinerary.html" data-nav-link>Itinerary</a>
+      <a href="budget.html" data-nav-link>Budget</a>
+      <a href="packing.html" data-nav-link>Packing</a>
+      <a href="profile.html" data-nav-link>Profile</a>
+      <a href="about.html" data-nav-link class="is-active">About</a>
+    </nav>
+    <div class="nav-actions">
+      <a href="planner.html" class="btn btn--primary btn--sm">Plan a trip</a>
+      <button class="nav-toggle" aria-label="Toggle navigation">☰</button>
+    </div>
+  </div>
+</header>
+
+<section class="section" style="padding-bottom:50px">
+  <div class="container" style="max-width:760px">
+    <span class="eyebrow">The project</span>
+    <h1 style="font-size:2.4rem;margin-top:10px">A boarding-pass-themed planner, built with nothing but HTML, CSS, and JavaScript.</h1>
+    <p style="font-size:1.05rem">Wayfarer started as a simple question: could a trip planner feel as calm and considered as the trip itself? Every trip becomes a boarding pass, every itinerary a timeline, and every byte of data stays right there on your device — no servers, no accounts.</p>
+  </div>
+</section>
+
+<section class="section" style="background:var(--sand-dim);padding-top:50px;padding-bottom:50px">
+  <div class="container">
+    <div class="grid grid--3">
+      <div class="card">
+        <div style="font-size:1.8rem">🗺️</div>
+        <h3>Plan</h3>
+        <p>Create trips with dates, travelers, budgets, and a travel type — then revisit and edit anytime.</p>
+      </div>
+      <div class="card">
+        <div style="font-size:1.8rem">📅</div>
+        <h3>Organize</h3>
+        <p>Lay out each day as a timeline with morning-to-night slots, color-coded and drag-and-drop ready.</p>
+      </div>
+      <div class="card">
+        <div style="font-size:1.8rem">💰</div>
+        <h3>Track</h3>
+        <p>Log every expense by category, watch a live pie chart, and keep an eye on what's left to spend.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container" style="display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:flex-start">
+    <div>
+      <span class="eyebrow">Developer</span>
+      <h2 style="margin-top:10px">Built by a frontend engineer who really likes boarding passes.</h2>
+      <p>This project exists as a portfolio piece — a chance to prove that vanilla HTML, CSS, and JavaScript can still produce something that feels like a premium SaaS product, no framework required.</p>
+      <div style="display:flex;gap:10px;margin-top:16px">
+        <a href="#" class="btn btn--ghost btn--sm">GitHub</a>
+        <a href="#" class="btn btn--ghost btn--sm">Portfolio</a>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Technology stack</h3>
+      <div style="display:flex;flex-direction:column;gap:10px;margin-top:14px">
+        <div style="display:flex;justify-content:space-between"><span>Markup</span><span class="badge-pill">Semantic HTML5</span></div>
+        <div style="display:flex;justify-content:space-between"><span>Styling</span><span class="badge-pill">CSS3 · Glassmorphism · Custom properties</span></div>
+        <div style="display:flex;justify-content:space-between"><span>Logic</span><span class="badge-pill">Vanilla JavaScript (ES6+)</span></div>
+        <div style="display:flex;justify-content:space-between"><span>Charts</span><span class="badge-pill">Canvas API</span></div>
+        <div style="display:flex;justify-content:space-between"><span>Storage</span><span class="badge-pill">Browser localStorage</span></div>
+        <div style="display:flex;justify-content:space-between"><span>Fonts</span><span class="badge-pill">Fraunces · Inter · JetBrains Mono</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faq" style="background:var(--sand-dim)">
+  <div class="container" style="max-width:720px">
+    <div class="section-head">
+      <span class="eyebrow">FAQ</span>
+      <h2>Good to know before you start planning.</h2>
+    </div>
+    <div data-accordion>
+      <div class="accordion-item">
+        <div class="accordion-item__head">Where is my data stored?<span class="chev">⌄</span></div>
+        <div class="accordion-item__body"><p>Everything — trips, itineraries, expenses, packing lists, and your profile — is saved in your browser's localStorage. Nothing is sent to a server.</p></div>
+      </div>
+      <div class="accordion-item">
+        <div class="accordion-item__head">Will I lose my trips if I clear my browser cache?<span class="chev">⌄</span></div>
+        <div class="accordion-item__body"><p>Yes — clearing site data or using a different browser/device will not carry your trips over, since everything lives locally.</p></div>
+      </div>
+      <div class="accordion-item">
+        <div class="accordion-item__head">Can I use this on my phone?<span class="chev">⌄</span></div>
+        <div class="accordion-item__body"><p>The whole layout is responsive, with a collapsible sidebar and touch-friendly controls down to small phone widths.</p></div>
+      </div>
+      <div class="accordion-item">
+        <div class="accordion-item__head">Does it support multiple currencies?<span class="chev">⌄</span></div>
+        <div class="accordion-item__body"><p>Yes — the Budget page lets you switch between USD, EUR, GBP, JPY, and INR, and the choice is remembered across pages.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <div class="brand" style="color:#fff;margin-bottom:10px"><span class="brand__mark">✈</span> Wayfarer</div>
+        <p style="color:#9fc4bd">A calm, premium space to plan every part of a trip — stored entirely on your device.</p>
+      </div>
+      <div><h4>Plan</h4><a href="planner.html">Trips</a><a href="itinerary.html">Itinerary</a><a href="budget.html">Budget</a></div>
+      <div><h4>Pack & Profile</h4><a href="packing.html">Packing list</a><a href="profile.html">Profile</a></div>
+      <div><h4>Project</h4><a href="about.html">About</a><a href="about.html#faq">FAQ</a></div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2026 Wayfarer Travel Planner. Built with HTML, CSS & vanilla JS.</span>
+      <span>Made for the curious and the chronically under-packed.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/storage.js"></script>
+<script src="js/utils.js"></script>
+<script>
+  document.querySelector(".nav-toggle")?.addEventListener("click", () => {
+    document.querySelector(".nav-links").classList.toggle("is-open");
+  });
+  document.querySelectorAll(".accordion-item__head").forEach((head) => {
+    head.addEventListener("click", () => head.parentElement.classList.toggle("is-open"));
+  });
+</script>
+</body>
+</html>
